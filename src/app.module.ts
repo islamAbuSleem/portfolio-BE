@@ -7,6 +7,7 @@ import { AboutModule } from './about/about.module';
 import { SkillsModule } from './skills/skills.module';
 import { ExperienceModule } from './experience/experience.module';
 import { ProjectsModule } from './projects/projects.module';
+import { CaseStudiesModule } from './case-studies/case-studies.module';
 import { CommonModule } from './common/common.module';
 import { HealthModule } from './health/health.module';
 import { ConfigModule } from '@nestjs/config';
@@ -22,6 +23,7 @@ import { validateEnv } from './config/env.validation';
     SkillsModule,
     ExperienceModule,
     ProjectsModule,
+    CaseStudiesModule,
     CommonModule,
     HealthModule,
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),

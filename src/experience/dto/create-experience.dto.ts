@@ -1,4 +1,5 @@
 import {
+  IsArray,
   IsBoolean,
   IsDateString,
   IsNotEmpty,
@@ -8,10 +9,6 @@ import {
 } from 'class-validator';
 import { Transform } from 'class-transformer';
 
-/**
- * Prisma requires full ISO-8601 DateTimes, so date-only payloads from
- * <input type="date"> are normalized to UTC midnight before persist/validate.
- */
 export const normalizeDate = (value: unknown): string | null | undefined => {
   if (value === null) return null;
   if (typeof value !== 'string' || value.length === 0) return undefined;
@@ -46,4 +43,32 @@ export class CreateExperienceDto {
   @IsNotEmpty()
   @MaxLength(5000)
   description: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(5000)
+  summary?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  location?: string;
+
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  @MaxLength(500, { each: true })
+  bullets?: string[];
+
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  @MaxLength(100, { each: true })
+  stack?: string[];
+
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  @MaxLength(100, { each: true })
+  domains?: string[];
 }

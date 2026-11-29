@@ -3,7 +3,6 @@ import { PrismaService } from '../prisma/prisma.service';
 import { OwnerResolverService } from '../common/services/owner-resolver.service';
 import { SkillsService } from './skills.service';
 import { CreateSkillDto } from './dto/create-skill.dto';
-import { SkillCategory } from '@prisma/client';
 
 describe('SkillsService', () => {
   let service: SkillsService;
@@ -18,14 +17,14 @@ describe('SkillsService', () => {
   const skill = {
     id: skillId,
     name: 'React',
-    category: SkillCategory.Frontend,
+    category: 'Frontend',
     proficiency: 90,
     order: 0,
     userId,
   };
   const createDto: CreateSkillDto = {
     name: 'React',
-    category: SkillCategory.Frontend,
+    category: 'Frontend',
     proficiency: 90,
   };
 
