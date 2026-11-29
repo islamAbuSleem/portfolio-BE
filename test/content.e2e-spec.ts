@@ -67,7 +67,7 @@ describe('Content modules (e2e)', () => {
     const created = await request(app.getHttpServer())
       .post('/skills')
       .set('Cookie', cookie)
-      .send({ name: 'GraphQL', category: 'Backend', proficiency: 60 })
+      .send({ name: 'GraphQL', category: 'Backend & Data', proficiency: 60 })
       .expect(201);
     expect(created.body.userId).toBeTruthy();
     expect(created.body.order).toBe(0);
@@ -94,7 +94,7 @@ describe('Content modules (e2e)', () => {
   it('skills: anonymous requests are rejected and CRUD is scoped', async () => {
     await request(app.getHttpServer())
       .post('/skills')
-      .send({ name: 'Hack', category: 'Backend', proficiency: 1 })
+      .send({ name: 'Hack', category: 'Backend & Data', proficiency: 1 })
       .expect(401);
 
     const other = await request(app.getHttpServer())
