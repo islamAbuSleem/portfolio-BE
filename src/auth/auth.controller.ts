@@ -1,5 +1,6 @@
 import { Body, Controller, Get, Post, Query, Res } from '@nestjs/common';
 import { AuthService } from './auth.service';
+import { RateLimitGuard } from '../common/guards/rate-limit.guard';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { MagicLinkDto } from './dto/magic-link.dto';
@@ -25,6 +26,7 @@ export class AuthController {
     return { message: 'Registered successfully' };
   }
 
+  @UseGuards(new RateLimitGuard(5, 60_000))
   @Post('login')
   async login(
     @Body() dto: LoginDto,
@@ -37,6 +39,7 @@ export class AuthController {
     return { message: 'Logged in' };
   }
 
+  @UseGuards(new RateLimitGuard(3, 60_000))
   @Post('magic-link')
   async requestMagicLink(@Body() dto: MagicLinkDto) {
     return this.authService.requestMagicLink(dto);
