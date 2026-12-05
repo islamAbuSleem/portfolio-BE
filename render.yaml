@@ -56,3 +56,10 @@ services:
         sync: false
       - key: FROM_EMAIL
         sync: false
+      # --- Image upload (optional, Cloudinary) ---
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
